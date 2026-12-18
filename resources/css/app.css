@@ -1,0 +1,27 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../views/**/*.blade.php';
+
+/* Design tokens available as Tailwind utilities (bg-ink, text-copper, font-serif ...) */
+@theme {
+    --font-sans: 'DM Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --font-serif: 'Fraunces', Georgia, 'Times New Roman', serif;
+    --font-urdu: 'Noto Nastaliq Urdu', serif;
+    --font-urdu-text: 'Noto Naskh Arabic', 'Noto Nastaliq Urdu', serif;
+    --color-ink: #0B2259;
+    --color-ink-2: #133580;
+    --color-cream: #F7F9FC;
+    --color-sand: #EDF2F9;
+    --color-sand-2: #DCE5F2;
+    --color-copper: #C4121A;
+    --color-copper-soft: #FDE8E8;
+    --color-sage: #E3EBF7;
+    --color-muted: #56607A;
+    --color-line: #DCE3EE;
+}
+
+/* Public site component styles (ported from the approved prototype) */
+@import './site.css' layer(components);
+@import './enhancements.css' layer(components);
