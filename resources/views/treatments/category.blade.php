@@ -5,10 +5,31 @@
 <x-page-hero large :h1="$category->heading()" :eyebrow="$category->kicker" :urdu="$category->urdu_title" :lead="$category->intro ?: $category->summary"
              :image="$category->image_path" :image-alt="$category->image_alt ?: $category->title">
     <div class="hero-actions" style="margin:0">
-        <a class="btn btn-primary" href="{{ url('/') }}#callback">{{ Icon::svg('phone') }} Request a callback</a>
+        <a class="btn btn-primary" href="{{ url('/') }}#callback">{{ Icon::svg('calendar') }} Book a consultation</a>
     </div>
 </x-page-hero>
 
+@if($category->treatment_groups)
+    @include('treatments._groups')
+@endif
+
+@if($category->treatment_groups && ! $category->ur_summary && ! $category->who && ! $category->options && ! $category->steps && $category->faqs->isEmpty())
+<section class="section">
+    <div class="wrap">
+        <div class="decide-second tg-help reveal">
+            <span class="ico-circle">{{ Icon::svg('chat') }}</span>
+            <p><strong>Not sure which one you need?</strong> You don't have to know. Tell us what hurts, and Dr. Zohaib's assistant will guide you.</p>
+            <a class="btn btn-primary" href="{{ url('/') }}#callback">Request a callback {{ Icon::svg('arrow') }}</a>
+        </div>
+        @if($others->isNotEmpty())
+            <nav class="tg-others" aria-label="Other treatment areas">
+                <span>Other treatment areas:</span>
+                @foreach($others as $o)<a class="link-arrow" href="{{ $o->url() }}">{{ $o->title }} {{ Icon::svg('arrow') }}</a>@endforeach
+            </nav>
+        @endif
+    </div>
+</section>
+@else
 <section class="section">
     <div class="wrap t-layout">
         <article>
@@ -16,7 +37,7 @@
                 <div class="ur-box" lang="ur" dir="rtl"><h2 class="ur-box-h">مختصراً: {{ $category->urdu_title }}</h2><p>{{ $category->ur_summary }}</p></div>
             @endif
 
-            @if($category->publishedProcedures->isNotEmpty())
+            @if(! $category->treatment_groups && $category->publishedProcedures->isNotEmpty())
                 <div class="t-section" id="procedures">
                     <span class="eyebrow">Treatments in this area</span>
                     <h2>{{ $category->title }}: <em>treatments</em></h2>
@@ -83,4 +104,7 @@
         </aside>
     </div>
 </section>
+@endif
+
+@include('partials.read-next', ['skip' => 'treatments'])
 @endsection

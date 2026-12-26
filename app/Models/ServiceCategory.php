@@ -17,7 +17,7 @@ class ServiceCategory extends Model
     public const RESERVED_SLUGS = ['create', 'edit', 'admin', 'search', 'page'];
 
     protected $fillable = [
-        'title', 'slug', 'h1', 'urdu_title', 'kicker', 'icon', 'summary', 'intro', 'ur_summary',
+        'title', 'slug', 'h1', 'urdu_title', 'kicker', 'icon', 'summary', 'intro', 'treatment_groups', 'ur_summary',
         'who_heading', 'who', 'options', 'steps', 'image_path', 'image_alt', 'is_featured', 'sort_order',
         'is_published', 'published_at',
     ];
@@ -25,7 +25,7 @@ class ServiceCategory extends Model
     protected function casts(): array
     {
         return [
-            'who' => 'array', 'options' => 'array', 'steps' => 'array',
+            'who' => 'array', 'options' => 'array', 'steps' => 'array', 'treatment_groups' => 'array',
             'is_featured' => 'boolean', 'is_published' => 'boolean', 'published_at' => 'datetime',
         ];
     }

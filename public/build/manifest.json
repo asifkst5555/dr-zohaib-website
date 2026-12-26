@@ -1,0 +1,50 @@
+{
+  "_dm-sans-variable-normal-Xz1IZZA0.woff2": {
+    "file": "assets/dm-sans-variable-normal-Xz1IZZA0.woff2",
+    "src": "_dm-sans-variable-normal-Xz1IZZA0.woff2"
+  },
+  "_fonts-NtKk0mqH.css": {
+    "file": "assets/fonts-NtKk0mqH.css",
+    "src": "_fonts-NtKk0mqH.css"
+  },
+  "_noto-naskh-arabic-variable-normal-DIN-4rtF.woff2": {
+    "file": "assets/noto-naskh-arabic-variable-normal-DIN-4rtF.woff2",
+    "src": "_noto-naskh-arabic-variable-normal-DIN-4rtF.woff2"
+  },
+  "_noto-nastaliq-urdu-variable-normal-DQb3xaK6.woff2": {
+    "file": "assets/noto-nastaliq-urdu-variable-normal-DQb3xaK6.woff2",
+    "src": "_noto-nastaliq-urdu-variable-normal-DQb3xaK6.woff2"
+  },
+  "_source-serif-4-variable-italic-B-rCj6ir.woff2": {
+    "file": "assets/source-serif-4-variable-italic-B-rCj6ir.woff2",
+    "src": "_source-serif-4-variable-italic-B-rCj6ir.woff2"
+  },
+  "_source-serif-4-variable-normal-DMe4EKeb.woff2": {
+    "file": "assets/source-serif-4-variable-normal-DMe4EKeb.woff2",
+    "src": "_source-serif-4-variable-normal-DMe4EKeb.woff2"
+  },
+  "resources/css/admin.css": {
+    "file": "assets/admin-u_YaGl_e.css",
+    "name": "admin",
+    "names": [
+      "admin.css"
+    ],
+    "src": "resources/css/admin.css",
+    "isEntry": true
+  },
+  "resources/css/app.css": {
+    "file": "assets/app-DcXVBsxS.css",
+    "name": "app",
+    "names": [
+      "app.css"
+    ],
+    "src": "resources/css/app.css",
+    "isEntry": true
+  },
+  "resources/js/app.js": {
+    "file": "assets/app-BGDN2gR3.js",
+    "name": "app",
+    "src": "resources/js/app.js",
+    "isEntry": true
+  }
+}

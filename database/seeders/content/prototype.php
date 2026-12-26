@@ -7,9 +7,9 @@ return array (
     'knee-replacement' => 
     array (
       'title' => 'Knee Replacement',
-      'kicker' => 'Total & partial knee replacement',
+      'kicker' => 'Total, partial & robotic-assisted knee replacement',
       'icon' => 'knee',
-      'summary' => 'For knee arthritis that no longer responds to medicines, physiotherapy or injections. The goal: less pain, and getting back to walking, climbing stairs and praying in comfort.',
+      'summary' => 'Total, partial and robotic-assisted knee replacement by a fellowship-trained joint replacement surgeon, for knee arthritis that no longer responds to medicines, physiotherapy or injections. The goal: less pain, and walking, climbing stairs and praying in comfort again.',
       'urdu' => 'گھٹنے کی تبدیلی',
       'ur_short' => 'اگر گھٹنوں کے درد کی وجہ سے چلنا، سیڑھیاں چڑھنا یا نماز کے لیے اٹھنا بیٹھنا مشکل ہو گیا ہے تو معائنہ کروانا مفید ہو سکتا ہے۔ ہر مریض کو آپریشن کی ضرورت نہیں ہوتی، پہلے دوا، فزیوتھراپی اور دوسرے علاج پر بات کی جاتی ہے۔ اگر گھٹنا بہت زیادہ گھس چکا ہو تو گھٹنے کی تبدیلی کا آپریشن درد کم کرنے اور چلنے پھرنے میں آسانی لانے میں مدد کر سکتا ہے۔',
       'who' => 
@@ -24,12 +24,12 @@ return array (
         0 => 
         array (
           0 => 'Non-surgical care first',
-          1 => 'Weight management, targeted physiotherapy, bracing, medicines and injections. Many patients improve without surgery — and we will tell you honestly if you are one of them.',
+          1 => 'Weight management, targeted physiotherapy, bracing, medicines and injections. Many patients improve without surgery, and we will tell you honestly if you are one of them.',
         ),
         1 => 
         array (
           0 => 'Partial knee replacement',
-          1 => 'When arthritis is limited to one part of the knee, only that part is resurfaced. Smaller operation, quicker recovery, more natural feel.',
+          1 => 'When arthritis is limited to one part of the knee, only that part is resurfaced. It is a smaller operation, with a quicker recovery and a more natural feel.',
         ),
         2 => 
         array (
@@ -57,7 +57,7 @@ return array (
         3 => 
         array (
           0 => 'Recovery at home',
-          1 => 'Walking with a frame or stick for 2–4 weeks. Most daily activities return by 6–12 weeks, with continued improvement up to a year.',
+          1 => 'You use a walker or stick for 2–4 weeks. Most daily activities return by 6–12 weeks, with continued improvement up to a year.',
         ),
       ),
       'faqs' => 
@@ -65,7 +65,7 @@ return array (
         0 => 
         array (
           0 => 'How long does a knee replacement last?',
-          1 => 'Modern implants commonly last 15–20 years or more. Good alignment at surgery and healthy weight afterward both help them last longer.',
+          1 => 'Modern implants commonly last 15–20 years or more. Good alignment at surgery and a healthy weight afterward both help them last longer.',
         ),
         1 => 
         array (
@@ -89,7 +89,7 @@ return array (
       'title' => 'Hip Replacement',
       'kicker' => 'Primary & complex hip replacement',
       'icon' => 'hip',
-      'summary' => 'For hip arthritis, avascular necrosis and hip fractures. The goal: relief from deep groin and thigh pain, and a steadier, more confident stride.',
+      'summary' => 'Primary and complex hip replacement by a fellowship-trained joint replacement surgeon, for hip arthritis, avascular necrosis and hip fractures. The goal: relief from deep groin and thigh pain, and a steadier, more confident stride.',
       'urdu' => 'کولہے کی تبدیلی',
       'ur_short' => 'اگر کولہے یا ران میں درد کی وجہ سے چلنا، جوتے پہننا یا رات کو سونا مشکل ہو گیا ہے تو معائنہ ضروری ہے۔ شروع میں دوا، ورزش اور فزیوتھراپی سے فائدہ ہو سکتا ہے۔ اگر جوڑ زیادہ خراب ہو چکا ہو تو کولہے کی تبدیلی کا آپریشن ایک مؤثر علاج ہو سکتا ہے، جس کا فیصلہ معائنے کے بعد مل کر کیا جاتا ہے۔',
       'who' => 
@@ -145,7 +145,7 @@ return array (
         0 => 
         array (
           0 => 'Is hip replacement suitable for younger patients?',
-          1 => 'Yes — particularly for AVN or severe arthritis. Modern implants and techniques make hip replacement a reliable option for active younger adults.',
+          1 => 'Yes, particularly for AVN or severe arthritis. Modern implants and techniques make hip replacement a reliable option for active younger adults.',
         ),
         1 => 
         array (
@@ -162,9 +162,9 @@ return array (
     'revision-joint-replacement' => 
     array (
       'title' => 'Revision Joint Replacement',
-      'kicker' => 'When a previous replacement has problems',
+      'kicker' => 'Expert care when a previous replacement has problems',
       'icon' => 'revision',
-      'summary' => 'Careful assessment and re-do surgery for knee and hip replacements that have become painful, loose, unstable or infected. Finding the exact cause always comes first.',
+      'summary' => 'Revision hip and knee replacement by a surgeon who completed his revision fellowship at the Helios ENDO-Klinik in Hamburg, Germany. When a replacement becomes painful, loose, unstable or infected, finding the exact cause always comes first.',
       'urdu' => 'دوبارہ جوڑ کی تبدیلی',
       'ur_short' => 'اگر جوڑ کی تبدیلی کے بعد بھی درد، سوجن، جوڑ کا ڈھیلا پن یا انفیکشن محسوس ہو تو سب سے پہلے اس کی اصل وجہ جاننا ضروری ہے۔ ہر درد کا مطلب دوبارہ آپریشن نہیں ہوتا۔ ٹیسٹ اور معائنے کے بعد ہی علاج کا فیصلہ کیا جاتا ہے۔ آپ اپنی پرانی رپورٹس کے ساتھ دوسری رائے کے لیے بھی رابطہ کر سکتے ہیں۔',
       'who' => 
@@ -189,7 +189,7 @@ return array (
         2 => 
         array (
           0 => 'Complex reconstruction',
-          1 => 'Bone loss is rebuilt using specialized revision implants, augments and stems — skills developed during fellowship training.',
+          1 => 'Lost bone is rebuilt with specialized revision implants, augments and stems, using skills developed during fellowship training.',
         ),
       ),
       'steps' => 
@@ -202,7 +202,7 @@ return array (
         1 => 
         array (
           0 => 'Planning',
-          1 => 'Revision surgery is planned in detail — implant availability, blood management and anesthesia — before a date is set.',
+          1 => 'Revision surgery is planned in detail before a date is set, including implant availability, blood management and anesthesia.',
         ),
         2 => 
         array (
@@ -237,9 +237,9 @@ return array (
     'sports-injuries' => 
     array (
       'title' => 'Sports Injuries & Arthroscopy',
-      'kicker' => 'ACL, meniscus, shoulder & keyhole surgery',
+      'kicker' => 'ACL, PCL, meniscus, cartilage & keyhole surgery',
       'icon' => 'sports',
-      'summary' => 'Keyhole (arthroscopic) treatment for ligament, cartilage and shoulder injuries, helping athletes and active people get back to sport and work with confidence.',
+      'summary' => 'Keyhole (arthroscopic) surgery and ligament reconstruction, including ACL, PCL and meniscal repair, by a surgeon fellowship-trained in sports medicine and arthroscopy in Hamburg. The aim: getting athletes and active people back to sport and work with confidence.',
       'urdu' => 'کھیلوں کی چوٹیں',
       'ur_short' => 'کھیل کے دوران گھٹنا مڑ جانا، سوجن آ جانا یا بار بار گھٹنا ڈھیلا محسوس ہونا لیگامنٹ یا کارٹلیج کی چوٹ کی علامت ہو سکتی ہے۔ بہت سی چوٹیں فزیوتھراپی سے بہتر ہو جاتی ہیں۔ ضرورت ہو تو چھوٹے سوراخ والے آپریشن (آرتھروسکوپی) سے علاج کیا جاتا ہے، اور کھیل میں واپسی کا فیصلہ مرحلہ وار کیا جاتا ہے۔',
       'who' => 
@@ -264,7 +264,7 @@ return array (
         2 => 
         array (
           0 => 'Meniscus & cartilage surgery',
-          1 => 'Torn meniscus is repaired where possible — preserving your knee for the future — or carefully trimmed when repair is not possible.',
+          1 => 'A torn meniscus is repaired where possible, to protect your knee for the future, or carefully trimmed when repair is not possible.',
         ),
         3 => 
         array (
@@ -277,7 +277,7 @@ return array (
         0 => 
         array (
           0 => 'Assessment',
-          1 => 'Clinical examination and MRI to understand the injury and your goals — whether that is cricket, the gym or simply walking without worry.',
+          1 => 'Clinical examination and MRI to understand the injury and your goals, whether that is cricket, the gym or simply walking without worry.',
         ),
         1 => 
         array (
@@ -310,7 +310,7 @@ return array (
         2 => 
         array (
           0 => 'When can I return to work?',
-          1 => 'Desk work often within 1–2 weeks. Physical work and sport take longer and are planned individually.',
+          1 => 'You can often return to desk work within 1–2 weeks. Physical work and sport take longer and are planned individually.',
         ),
       ),
     ),
@@ -320,17 +320,17 @@ return array (
       'title' => 'General Orthopedics',
       'kicker' => 'Fractures, joint infections & children\'s hips',
       'icon' => 'bone',
-      'summary' => 'Assessment and treatment for broken bones, joint infections, hip problems in children and other bone and joint concerns, explained clearly and planned around you and your family.',
+      'summary' => 'Assessment and treatment for broken bones, joint infections, hip problems in children and other bone and joint concerns. Dr. Zohaib\'s AO Trauma training in Switzerland covers advanced fracture management, and every plan is explained clearly and built around you and your family.',
       'urdu' => 'ہڈیوں اور جوڑوں کے دیگر مسائل',
       'ur_short' => 'ہڈی ٹوٹ جانا، جوڑ میں اچانک سوجن اور بخار، یا بچے کا لنگڑا کر چلنا، ایسی تکالیف میں جلد معائنہ ضروری ہے۔ ہر ہڈی کے ٹوٹنے میں آپریشن کی ضرورت نہیں ہوتی، بہت سی ہڈیاں پلستر یا سپورٹ سے جڑ جاتی ہیں۔ معائنے اور ٹیسٹ کے بعد آپ کو آسان الفاظ میں بتایا جاتا ہے کہ کون سا علاج آپ کے لیے بہتر ہے۔',
-      'who_title' => 'When should you get checked?',
+      'who_title' => 'Are you experiencing any of these symptoms?',
       'cta_line' => 'Get a clear, honest opinion about your bone or joint problem.',
       'who' => 
       array (
-        0 => 'A broken bone, or an injury after a fall or road accident',
-        1 => 'A joint that is suddenly hot, swollen and very painful, especially with fever',
-        2 => 'A child who limps, or a baby whose hips were flagged at a check-up',
-        3 => 'Ongoing bone or joint pain, and you are not sure which specialist to see',
+        0 => 'You\'ve broken a bone, or been hurt in a fall or road accident',
+        1 => 'A joint has suddenly become hot, swollen and very painful, especially with a fever',
+        2 => 'Your child limps, or your baby\'s hips were flagged at a checkup',
+        3 => 'You\'ve had bone or joint pain for a while and aren\'t sure which doctor to see',
       ),
       'options' => 
       array (
@@ -417,7 +417,7 @@ return array (
     ),
     2 => 
     array (
-      0 => 'How long will I stay in hospital?',
+      0 => 'How long will I stay in the hospital?',
       1 => 'Usually 3–4 days for a first knee or hip replacement, 4–7 days for revision surgery, and same day or overnight for most arthroscopic procedures.',
       2 => 
       array (
@@ -428,7 +428,7 @@ return array (
     3 => 
     array (
       0 => 'What affects the cost of joint replacement?',
-      1 => 'The hospital, room type, implant choice, length of stay and whether one or both joints are treated. You receive a clear written estimate after your consultation — no surprises.',
+      1 => 'The hospital, room type, implant choice, length of stay and whether one or both joints are treated. You receive a clear written estimate after your consultation, so there are no surprises.',
       2 => 
       array (
         0 => 'علاج کا خرچ کن باتوں پر منحصر ہے؟',
@@ -443,7 +443,7 @@ return array (
     5 => 
     array (
       0 => 'What follow-up care will I need?',
-      1 => 'Typically reviews at 2 weeks, 6 weeks, 3 months and 1 year. Patients living away from Faisalabad can do many follow-ups by video with local physiotherapy.',
+      1 => 'Checkups are usually at 2 weeks, 6 weeks, 3 months and 1 year. Patients living away from Faisalabad can have many follow-ups by video and do their physiotherapy locally.',
     ),
   ),
   'posts' => 
@@ -523,7 +523,7 @@ return array (
       'category' => 'International Patients',
       'date' => '4 November 2026',
       'read' => '8 min read',
-      'excerpt' => 'Long waiting lists abroad lead many families to consider surgery back home. Here is how to plan safely — from reports review to flying back.',
+      'excerpt' => 'Long waiting lists abroad lead many families to consider surgery back home. Here is how to plan safely, from sharing your reports to flying home.',
       'related' => 'knee-replacement',
       'body' => 
       array (

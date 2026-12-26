@@ -8,7 +8,7 @@
         [$g, $f] = explode('.', $key, 2);
         return $page->block($key, config("home.$g.fields.$f.2"));
     };
-    $heroImage = $page->image_path ?: '/images/dr/hero-clinic-wide.webp';
+    $heroImage = $page->image_path ?: '/images/dr/hero-solo-wide.webp';
     $credentials = Text::rows($site['credentials'] ?? '');
     $location = $locations->first();
 @endphp
@@ -33,14 +33,14 @@
         </div>
         <div class="hero-visual">
             <div class="hero-photo hero-photo-wide">
-                @php $heroAlt = $page->image_alt ?: 'Dr. Zohaib Nadeem Sial reviewing an X-ray with a patient at the ZNS Orthopedics clinic'; @endphp
+                @php $heroAlt = $page->image_alt ?: 'Dr. Zohaib Nadeem Sial smiling beside the ZNS Orthopedics sign at his clinic'; @endphp
                 @if($page->image_path)
                     <img src="{{ \App\Support\Seo::imageUrl($heroImage) }}" alt="{{ $heroAlt }}" width="1200" height="800" fetchpriority="high" decoding="async">
                 @else
-                    {{-- Desktop: square crop with the clinic sign; tablets and phones: 3:2 crop of the consultation --}}
+                    {{-- Desktop: square crop; tablets and phones: 3:2 crop --}}
                     <picture>
-                        <source media="(min-width: 1101px)" srcset="{{ asset('images/dr/hero-clinic-square.webp') }}" width="1200" height="1200">
-                        <img src="{{ asset('images/dr/hero-clinic-wide.webp') }}" alt="{{ $heroAlt }}" width="1200" height="800" fetchpriority="high" decoding="async">
+                        <source media="(min-width: 1101px)" srcset="{{ asset('images/dr/hero-solo-square.webp') }}" width="960" height="960">
+                        <img src="{{ asset('images/dr/hero-solo-wide.webp') }}" alt="{{ $heroAlt }}" width="960" height="640" fetchpriority="high" decoding="async">
                     </picture>
                 @endif
             </div>
@@ -49,8 +49,11 @@
                 <div class="float-card fc-1"><span class="ico-circle">{{ Icon::svg('building') }}</span><span><strong>{{ $location->name }}</strong>{{ $location->city }}</span></div>
             @endif
             @if(!empty($site['qualifications']))
-                <div class="float-card fc-2"><span class="ico-circle">{{ Icon::svg('award') }}</span><span><strong>{{ $site['qualifications'] }}</strong>Orthopedic Surgery</span></div>
+                <div class="float-card fc-2"><span class="ico-circle">{{ Icon::svg('award') }}</span><span><strong>{{ $site['qualifications'] }}</strong>Fellowship-trained in Germany</span></div>
             @endif
+            @foreach(array_slice(Text::rows($b('hero.tags')), 0, 2) as $k => $tag)
+                <a class="float-card fc-tag fc-{{ $k + 4 }}" href="{{ url('/treatments/'.trim($tag[2] ?? '', '/')) }}"><span class="ico-circle">{{ Icon::svg(($tag[1] ?? '') ?: 'check') }}</span><strong>{{ $tag[0] }}</strong></a>
+            @endforeach
             @if(!empty($site['marham_rating']))
                 <div class="float-card fc-3"><span><span class="stars" aria-hidden="true">{!! str_repeat(Icon::svg('star'), 5) !!}</span><strong>{{ $site['marham_rating'] }} on Marham</strong></span></div>
             @endif
@@ -69,10 +72,11 @@
 @if($slides->isNotEmpty())
 <section class="section identify" aria-labelledby="identify-title">
     <div class="wrap">
-        <div class="section-head center reveal">
+        <div class="section-head section-head--wide center reveal">
             <x-ur :text="$b('identify.urdu')" />
             @if(filled($b('identify.eyebrow')))<span class="eyebrow">{{ $b('identify.eyebrow') }}</span>@endif
-            <h2 id="identify-title">{{ Text::emphasize($b('identify.title'), $b('identify.title_em')) }}</h2>
+            <h2 class="one-line" id="identify-title">{{ Text::emphasize($b('identify.title'), $b('identify.title_em')) }}</h2>
+            @if(filled($b('identify.lead')))<p class="lead identify-lead">{{ $b('identify.lead') }}</p>@endif
         </div>
 
         <div class="id-carousel reveal" role="region" aria-roledescription="carousel" aria-label="Common joint problems"
@@ -171,23 +175,28 @@
 
 {{-- 4. MEET DR. ZOHAIB --}}
 <section class="section meet" id="meet" aria-labelledby="meet-title">
-    {{-- A short, patient-focused introduction; the intro video is the centerpiece. Full story lives on the About page. --}}
+    {{-- A short, patient-focused introduction. Full story lives on the About page. --}}
     @php
         $proof = Text::rows($b('meet.proof'));
         if ($surgeries = trim((string) $b('meet.surgeries'))) {
             array_unshift($proof, [$surgeries, 'Joint replacements performed']);
         }
     @endphp
-    <div class="wrap">
-        <div class="meet-head reveal">
+    <div class="wrap meet-grid">
+        @if(!empty($site['intro_video_url']))
+            <div class="reveal"><x-intro-video /></div>
+        @else
+            {{-- The photo makes way for the intro video once its link is added in Admin → Settings --}}
+            <figure class="meet-photo reveal">
+                <img src="{{ asset('images/dr/meet-consultation.webp') }}" alt="Dr. Zohaib showing a patient his X-ray and explaining what it means" width="730" height="585" loading="lazy" decoding="async">
+                <figcaption>Discussing a patient's X-ray with him</figcaption>
+            </figure>
+        @endif
+        <div class="meet-copy reveal">
             @if(filled($b('meet.eyebrow')))<span class="eyebrow">{{ $b('meet.eyebrow') }}</span>@endif
             <h2 id="meet-title">{{ Text::emphasize($b('meet.title'), $b('meet.title_em')) }}</h2>
             <p class="meet-lead">{{ $b('meet.lead') }}</p>
             <p class="meet-text">{{ $b('meet.text') }}</p>
-        </div>
-
-        <div class="meet-stage reveal">
-            <x-intro-video />
             @if($proof)
                 <ul class="meet-proof">
                     @foreach($proof as $p)
@@ -195,7 +204,6 @@
                     @endforeach
                 </ul>
             @endif
-        </div>
 
         {{-- Independent profiles (open in a new tab) and the About page --}}
         @php
@@ -203,7 +211,7 @@
             $clinicUrl = $b('meet.link2_url');
             $about = \App\Models\Page::where('key', 'about')->where('is_published', true)->value('slug');
         @endphp
-        <div class="meet-links reveal">
+        <div class="meet-links">
             @if($profileUrl)
                 <a class="meet-link" href="{{ $profileUrl }}" target="_blank" rel="noopener">{{ $b('meet.link1_label') }} <span class="sr-only">(opens in a new tab)</span><span aria-hidden="true">↗</span></a>
             @endif
@@ -214,6 +222,7 @@
                 <a class="meet-link meet-link-main" href="{{ url('/'.$about) }}">{{ $b('meet.link3_label') }} <span aria-hidden="true">→</span></a>
             @endif
         </div>
+        </div>
     </div>
 </section>
 
@@ -222,8 +231,8 @@
 @if($trust)
 <section class="trust-band" aria-labelledby="trust-title">
     <div class="wrap">
-        <h2 id="trust-title" class="trust-band-title reveal">{{ Text::emphasize($b('trust.title'), $b('trust.title_em')) }}</h2>
-        <ul class="trust-band-grid" style="--n: {{ min(count($trust), 5) }}">
+        <h2 id="trust-title" class="trust-band-title one-line reveal">{{ Text::emphasize($b('trust.title'), $b('trust.title_em')) }}</h2>
+        <ul class="trust-band-grid" style="--n: {{ count($trust) === 6 ? 3 : min(count($trust), 5) }}">
             @foreach($trust as $row)
                 @php [$big, $small, $icon] = array_pad($row, 3, null); @endphp
                 <li class="trust-band-item reveal">
@@ -240,41 +249,18 @@
 </section>
 @endif
 
-{{-- 5. WHERE WOULD YOU LIKE TO START? --}}
-<section class="section" aria-labelledby="finder-title">
-    <div class="wrap">
-        <div class="section-head reveal">
-            <x-ur :text="$b('finder.urdu')" />
-            @if(filled($b('finder.eyebrow')))<span class="eyebrow">{{ $b('finder.eyebrow') }}</span>@endif
-            <h2 id="finder-title">{{ Text::emphasize($b('finder.title'), $b('finder.title_em')) }}</h2>
-        </div>
-        <div class="finder">
-            @foreach(Text::rows($b('finder.cards')) as $card)
-                @php
-                    [$title, $urdu, $text, $link, $icon] = array_pad($card, 5, null);
-                    $href = $link ? url('/treatments/'.trim($link, '/')) : route('treatments.index');
-                @endphp
-                <a class="finder-card reveal" href="{{ $href }}">
-                    <span class="ico-circle">{{ Icon::svg($icon ?: 'check') }}</span>
-                    @if($urdu)<span class="finder-ur" lang="ur" dir="rtl">{{ $urdu }}</span>@endif
-                    <h3>{{ $title }}</h3>
-                    <p>{{ $text }}</p>
-                    <span class="link-arrow">Learn more {{ Icon::svg('arrow') }}</span>
-                </a>
-            @endforeach
-            @if($intl = \App\Models\Page::where('key', 'international')->where('is_published', true)->value('slug'))
-                <a class="finder-card finder-abroad reveal" href="{{ url('/'.$intl) }}">
-                    <span class="ico-circle">{{ Icon::svg('globe') }}</span>
-                    <div><h3>I live abroad and want treatment in Pakistan</h3><p>Share your reports before you travel, and plan treatment and follow-up with confidence.</p></div>
-                    <span class="link-arrow">International patients {{ Icon::svg('arrow') }}</span>
-                </a>
-            @endif
-        </div>
-    </div>
-</section>
+{{-- 5. WHERE DOES IT HURT? Interactive body map --}}
+@include('partials.home-finder')
 
 {{-- 6. DO I REALLY NEED SURGERY? --}}
 <section class="section bg-white decide" aria-labelledby="decide-title">
+    @if($philosophy = Text::rows($b('decide.philosophy')))
+        <div class="wrap">
+            <ul class="philosophy reveal" aria-label="Dr. Zohaib's treatment philosophy">
+                @foreach($philosophy as $row)<li><strong>{{ $row[0] }}</strong>{{ $row[1] ?? '' }}</li>@endforeach
+            </ul>
+        </div>
+    @endif
     <div class="wrap decide-grid">
         <div class="decide-intro reveal">
             <x-ur :text="$b('decide.urdu')" />
@@ -296,6 +282,17 @@
         </ol>
     </div>
     <div class="wrap">
+        @if($preserve = Text::rows($b('decide.preserve')))
+            <div class="preserve reveal">
+                <h3>{{ $b('decide.preserve_title') }}</h3>
+                <ul class="preserve-grid">
+                    @foreach($preserve as $row)<li class="glow"><strong>{{ $row[0] }}</strong><span>{{ $row[1] ?? '' }}</span></li>@endforeach
+                </ul>
+                @if($navCategories->contains('slug', 'joint-preservation'))
+                    <a class="link-arrow preserve-more" href="{{ route('treatments.category', 'joint-preservation') }}">See all joint preservation treatments {{ Icon::svg('arrow') }}</a>
+                @endif
+            </div>
+        @endif
         <div class="decide-second reveal">
             <span class="ico-circle">{{ Icon::svg('chat') }}</span>
             <p>{{ $b('decide.second') }}</p>
@@ -307,10 +304,10 @@
 {{-- 8. WHAT HAPPENS NEXT --}}
 <section class="section bg-ink on-dark" aria-labelledby="journey-title">
     <div class="wrap">
-        <div class="section-head center reveal">
+        <div class="section-head section-head--wide center reveal">
             <x-ur :text="$b('journey.urdu')" />
             @if(filled($b('journey.eyebrow')))<span class="eyebrow">{{ $b('journey.eyebrow') }}</span>@endif
-            <h2 id="journey-title">{{ Text::emphasize($b('journey.title'), $b('journey.title_em')) }}</h2>
+            <h2 class="one-line" id="journey-title">{{ Text::emphasize($b('journey.title'), $b('journey.title_em')) }}</h2>
             <p class="lead">{{ $b('journey.lead') }}</p>
         </div>
         <ol class="journey">
@@ -329,10 +326,10 @@
 {{-- 9. PATIENT EXPERIENCES --}}
 <section class="section bg-sand" aria-labelledby="exp-title">
     <div class="wrap">
-        <div class="section-head center reveal">
+        <div class="section-head section-head--wide center reveal">
             <x-ur :text="$b('experiences.urdu')" />
             @if(filled($b('experiences.eyebrow')))<span class="eyebrow">{{ $b('experiences.eyebrow') }}</span>@endif
-            <h2 id="exp-title">{{ Text::emphasize($b('experiences.title'), $b('experiences.title_em')) }}</h2>
+            <h2 class="one-line" id="exp-title">{{ Text::emphasize($b('experiences.title'), $b('experiences.title_em')) }}</h2>
             <p class="lead">{{ $b('experiences.lead') }}</p>
         </div>
         <x-testimonials :testimonials="$testimonials" />
@@ -347,7 +344,7 @@
                 <x-ur :text="$b('faq.urdu')" />
                 @if(filled($b('faq.eyebrow')))<span class="eyebrow">{{ $b('faq.eyebrow') }}</span>@endif
                 <h2 id="faq-title">{{ Text::emphasize($b('faq.title'), $b('faq.title_em')) }}</h2>
-                <p class="lead">Can't find your answer? Ask us directly, we're happy to help.</p>
+                <p class="lead">Can't find your answer? Ask us directly. We're happy to help.</p>
                 <a class="btn btn-dark" href="#callback">{{ Icon::svg('phone') }} Request a callback</a>
             </div>
             <div class="reveal"><x-faq-list :faqs="$faqs" /></div>

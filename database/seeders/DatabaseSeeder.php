@@ -56,11 +56,11 @@ class DatabaseSeeder extends Seeder
     {
         Setting::put([
             'doctor_name' => 'Dr. Zohaib Nadeem Sial',
-            'doctor_title' => 'Associate Consultant Orthopedic Surgeon',   // Shifa poster (Marham says "Consultant" – to confirm)
+            'doctor_title' => 'Head of Orthopedic Department',   // ZNS Orthopedics profile sheet, 2026-12-14
             'qualifications' => 'MBBS, FCPS',
             'phone' => '041-111-111-567',          // Shifa information line
             'helpline' => '1133',                  // Shifa helpline
-            'whatsapp' => '',                      // pending: clinic WhatsApp number
+            'whatsapp' => '+92 311 2211117',       // supplied by the client, 2026-12-16
             'email' => '',                         // pending
             'enquiry_notify_email' => '',          // where new callback requests are emailed
             'facebook_url' => 'https://www.facebook.com/zohaib.nadeem.16/',
@@ -72,11 +72,38 @@ class DatabaseSeeder extends Seeder
             'intro_video_url' => '',               // YouTube link once the intro video is recorded
             'intro_video_title' => 'How Dr. Zohaib approaches your first consultation',
             'doctor_photo' => '/images/dr/headshot.jpg',
+            'intro_video_poster' => '/images/dr/clinic-sign-wide.webp',   // shown until the intro video is added
+            // Verified from the ZNS Orthopedics profile sheet (2026-12-14) and his CV.
             'credentials' => implode("\n", [
-                'FCPS (Orthopedic Surgery) | College of Physicians & Surgeons Pakistan',
-                'MBBS | ',
-                'Fellowship in Hip & Knee Replacement | Shifa International Hospital, Islamabad',
-                'PMDC registered | ',
+                'FCPS (Trauma & Orthopedic Surgery) | College of Physicians & Surgeons Pakistan, 2022',
+                'Fellowship in Hip & Knee Replacement | Shifa International Hospital, Islamabad, Pakistan',
+                'Fellowship in Revision Joint Replacement | Helios ENDO-Klinik, Hamburg, Germany',
+                'Fellowship in Sports Medicine, Arthroscopy & Soft Tissue Reconstruction | Hamburg, Germany',
+                'AO Trauma & Advanced Fracture Management Training | Switzerland',
+                'Robotic-assisted joint replacement | Trained in robotic-assisted surgery',
+                'MBBS | Semey State Medical University, Kazakhstan, 2012',
+                'PMDC registered |',
+            ]),
+            'specialties' => implode("\n", [
+                'Primary & complex revision hip and knee replacement',
+                'Partial knee replacement (joint-preserving)',
+                'Shoulder replacement',
+                'Robotic-assisted joint replacement',
+                'Sports injuries & arthroscopic (keyhole) surgery',
+                'ACL, PCL & multiligament reconstruction',
+                'Meniscal repair & cartilage restoration',
+                'Joint preservation & corrective osteotomies',
+                'Septic knee & prosthetic joint infection management',
+                "Children's hip disorders (DDH)",
+                'Complex trauma & fracture management',
+                'Orthobiologics: PRP & joint (intra-articular) injections',
+            ]),
+            // Official organization names keep their own spelling.
+            'memberships' => implode("\n", [
+                'American Academy of Orthopaedic Surgeons (AAOS) | International Member',
+                'International Society of Orthopaedic Surgery and Traumatology (SICOT) | Associate Member',
+                'Asia Pacific Orthopaedic Association (APOA) | Member',
+                'National faculty & international conference presenter |',
             ]),
             'stethoscope_cursor' => '1',
         ]);
@@ -106,29 +133,31 @@ class DatabaseSeeder extends Seeder
         $pages = [
             ['home', 'Home', 'home', "Don't let joint pain limit your life.", null, $home,
                 'Orthopedic Surgeon in Faisalabad | Dr. Zohaib Nadeem Sial',
-                'Orthopedic surgeon at Shifa International Hospital, Faisalabad, for hip and knee replacement, revision surgery and sports injuries. Request a free first call.'],
-            ['about', 'About Dr. Zohaib', 'about', "A surgeon's skill. A doctor's care.",
-                'Dr. Zohaib Nadeem Sial is an FCPS-qualified orthopedic surgeon at Shifa International Hospital, Faisalabad, and the first to introduce robotic-assisted joint replacement in the region. He believes the best treatment decisions begin with listening.', null,
+                'Head of Orthopedics at Shifa International Hospital, Faisalabad. Hip, knee and shoulder replacement, revision surgery and sports injuries.'],
+            ['about', 'About Dr. Zohaib', 'about', 'Dr. Zohaib Nadeem Sial',
+                'Bringing International Standards of Advanced Joint Replacement & Sports Surgery to Pakistan', null,
                 'About Dr. Zohaib Nadeem Sial | Orthopedic Surgeon, Faisalabad',
-                'Training and approach of Dr. Zohaib Nadeem Sial (MBBS, FCPS), robotic-assisted joint replacement surgeon at Shifa International Hospital, Faisalabad.'],
+                'Dr. Zohaib Nadeem Sial (MBBS, FCPS), Head of Orthopedics at Shifa International Hospital, Faisalabad, with a revision joint replacement fellowship in Germany.'],
             ['treatments', 'Treatments', 'treatments', "Pain, stiffness or an injury? Let's talk about your care.",
                 'If joint pain is wearing you down, arthritis is making daily tasks harder, or an injury is keeping you from work or sports, you can ask for help. Arrange a consultation with Dr. Zohaib for everyday orthopedic concerns or advice about replacement, revision and sports surgery.', null,
                 'Orthopedic Treatments in Faisalabad | Dr. Zohaib Nadeem Sial',
-                'Joint replacement, revision surgery, sports injury care and general orthopedics in Faisalabad. Find the right treatment area and understand your options.'],
+                'Primary and revision joint replacement, robotic-assisted surgery, sports injury care and general orthopedics in Faisalabad. Understand your options.'],
             ['international', 'International Patients', 'international-patients', 'Planning treatment in Pakistan from abroad?',
-                'For Pakistanis in the UK, USA, Canada, Europe, Australia and the Gulf considering orthopedic treatment in Faisalabad, for themselves or for a parent. Share your reports from home, plan your trip with confidence, and stay in touch after you fly back.', null,
+                "Whether you live in the UK, USA, Canada, Europe, Australia or the Gulf, coming home for treatment shouldn't mean settling for less.
+Dr. Zohaib and his team offer international-standard orthopedic care and modern facilities right here in Pakistan, at Shifa International Hospital, Faisalabad, with people who listen and speak your language.
+He has performed many successful hip and knee operations. Some of his patients arrived from abroad in a wheelchair and flew home walking on their own.", null,
                 'Joint Replacement in Pakistan for Overseas Patients | Dr. Zohaib',
-                'Overseas Pakistanis: how to arrange an orthopedic consultation in Faisalabad, share reports before traveling, plan your stay and manage follow-up from abroad.'],
+                'Patients travel from the UK, Europe and the Middle East to Faisalabad for hip and knee replacement. Share reports, plan your stay and arrange follow-up.'],
             ['patient-guide', 'Patient Guide', 'patient-guide', 'Know what to expect, every step of the way',
-                'Practical, plain-language guidance on preparing for your consultation and surgery, recovering at home, and the questions families ask most.', null,
+                'Getting back to everyday life starts with knowing what to expect. This plain-language guide covers preparing for your consultation and surgery, recovering at home, and the questions families ask most.', null,
                 'Patient Guide: Preparing for Orthopedic Surgery | Dr. Zohaib',
                 'Preparing for your consultation and surgery, recovering at home, and answers to common questions from patients and families in Faisalabad.'],
             ['blog', 'Blog', 'blog', 'Clear answers to the questions patients really ask',
-                'Articles in simple language about joint pain, treatment choices and recovery, reviewed by Dr. Zohaib before publication.', null,
+                'Articles in simple language about joint pain, treatment choices and recovery, reviewed before publication by Dr. Zohaib, joint replacement surgeon and national faculty member.', null,
                 'Joint Health & Orthopedic Articles | Dr. Zohaib Nadeem Sial',
                 'Patient-friendly articles on knee and hip replacement, revision surgery, sports injuries and recovery, reviewed by orthopedic surgeon Dr. Zohaib Nadeem Sial.'],
             ['contact', 'Contact', 'contact', "Let's talk about how we can help",
-                'Request a free callback, ask a question, or find OPD timings at Shifa International Hospital, Faisalabad. Dr. Zohaib\'s assistant will call you back.', null,
+                'Reach the team of Dr. Zohaib Nadeem Sial, Head of Orthopedics at Shifa International Hospital, Faisalabad. Request a free callback, ask a question or find OPD timings. His assistant will call you back.', null,
                 'Contact & Appointments | Dr. Zohaib Nadeem Sial, Faisalabad',
                 'Request a free first call with Dr. Zohaib Nadeem Sial. OPD timings, directions and contact details for Shifa International Hospital, Faisalabad.'],
         ];
@@ -148,25 +177,32 @@ class DatabaseSeeder extends Seeder
             'title' => 'Joint Replacement Surgery',
             'h1' => 'Joint Replacement Surgery in Faisalabad',
             'urdu_title' => 'جوڑوں کی تبدیلی',
-            'kicker' => 'Hip & knee replacement, revision and infection',
+            'kicker' => 'Advanced & revision joint replacement',
             'icon' => 'knee',
-            'summary' => 'For hip or knee arthritis that makes walking, stairs or getting up difficult, and for problems after a previous replacement.',
-            'intro' => 'Joint replacement is the heart of Dr. Zohaib\'s work: first-time hip and knee replacements, revision surgery when an earlier replacement is causing problems, and care for infection around a joint replacement. He was the first surgeon to introduce robotic-assisted joint replacement in the Faisalabad region.',
+            'summary' => 'For hip, knee or shoulder arthritis that makes everyday movement difficult, and for problems after a previous replacement.',
+            'intro' => 'When joint pain makes walking, stairs or sleep difficult, a joint replacement can help, but only if you really need one. Dr. Zohaib trained in hip and knee replacement in Islamabad and in revision surgery at the Helios ENDO-Klinik in Hamburg, Germany. He was the first to introduce robotic-assisted joint replacement in the Faisalabad region.',
+            'treatment_groups' => \App\Support\Text::textToGroups((require __DIR__.'/content/treatment-groups.php')['joint-replacement']),
             'is_featured' => true, 'sort_order' => 1,
         ], 'Joint Replacement Surgery in Faisalabad | Dr. Zohaib',
-            'Hip and knee replacement, revision surgery and joint infection care in Faisalabad with Dr. Zohaib Nadeem Sial at Shifa International Hospital.');
+            'Hip, knee and shoulder replacement in Faisalabad, including revision and robotic-assisted surgery, by Dr. Zohaib, Head of Orthopedics at Shifa International.');
 
         $sports = $this->category('sports-injuries', [
             'title' => 'Sports Injuries & Recovery',
             'h1' => 'Sports Injury Treatment in Faisalabad',
             'urdu_title' => 'کھیلوں کی چوٹیں',
-            'kicker' => 'ACL, meniscus, shoulder & keyhole surgery',
+            'kicker' => 'ACL, PCL, meniscus, cartilage & keyhole surgery',
             'icon' => 'sports',
-            'summary' => 'For ligament, cartilage and shoulder injuries that stop you playing, training or trusting your knee.',
-            'intro' => 'Care for ligament, cartilage and shoulder injuries, from rehabilitation first to keyhole (arthroscopic) surgery when it\'s needed, with a clear, step-by-step plan for getting back to the activities you love.',
+            'summary' => 'For ligament, cartilage and shoulder injuries that stop you from playing, training or trusting your knee.',
+            'intro' => 'Care for ligament, cartilage and shoulder injuries, from rehabilitation first to keyhole (arthroscopic) surgery when it\'s needed. Dr. Zohaib completed a fellowship in sports medicine, arthroscopy and soft tissue reconstruction in Hamburg, Germany, and plans every recovery step by step, back to the activities you love.',
+            'treatment_groups' => \App\Support\Text::textToGroups((require __DIR__.'/content/treatment-groups.php')['sports-injuries']),
             'sort_order' => 2,
         ], 'Sports Injury & Arthroscopy Surgeon in Faisalabad | Dr. Zohaib',
             'ACL, meniscus and shoulder injury care in Faisalabad: rehabilitation, keyhole (arthroscopic) surgery and return-to-sport planning with Dr. Zohaib Nadeem Sial.');
+
+        $this->category('joint-preservation', (require __DIR__.'/content/joint-preservation.php') + [
+            'treatment_groups' => \App\Support\Text::textToGroups((require __DIR__.'/content/treatment-groups.php')['joint-preservation']),
+        ], 'Joint Preservation Surgery in Faisalabad | Dr. Zohaib',
+            'Knee osteotomy, cartilage and meniscus preservation, hip preservation, core decompression and PRP in Faisalabad with Dr. Zohaib Nadeem Sial.');
 
         $g = $t['general-orthopedics'];
         $general = $this->category('general-orthopedics', [
@@ -180,21 +216,22 @@ class DatabaseSeeder extends Seeder
             'ur_summary' => $g['ur_short'],
             'who_heading' => $g['who_title'],
             'who' => $g['who'],
-            'options' => $this->pairs($g['options']),
+            'options' => null,   // covered by the treatment groups
+            'treatment_groups' => \App\Support\Text::textToGroups((require __DIR__.'/content/treatment-groups.php')['general-orthopedics']),
             'steps' => $this->pairs($g['steps']),
-            'sort_order' => 3,
+            'sort_order' => 4,
         ], 'Fracture, Joint Infection & Children\'s Hip Care | Faisalabad',
             'Treatment for broken bones, infected joints, children\'s hip problems and other bone and joint concerns at Shifa International Hospital, Faisalabad.');
         $this->faqsFor($general, $g['faqs']);
 
         // Published procedures: copy approved in the prototype.
         $map = [
-            ['knee-replacement', $joint, 'knee-replacement', 1, 'Knee Replacement Surgery in Faisalabad | Dr. Zohaib Nadeem Sial',
-                'Total and partial knee replacement in Faisalabad: who may need it, options without surgery, the operation, hospital stay and recovery, explained by Dr. Zohaib.'],
+            ['knee-replacement', $joint, 'knee-replacement', 1, 'Knee & Shoulder Replacement in Faisalabad | Dr. Zohaib',
+                'Knee and shoulder replacement in Faisalabad: who may need it, options without surgery, the operation, hospital stay and recovery, explained by Dr. Zohaib.'],
             ['hip-replacement', $joint, 'hip-replacement', 2, 'Hip Replacement Surgery in Faisalabad | Dr. Zohaib Nadeem Sial',
                 'Hip replacement for arthritis, AVN and hip fractures in Faisalabad: suitability, surgical and non-surgical options, hospital stay and recovery.'],
             ['revision-joint-replacement', $joint, 'revision-joint-replacement', 3, 'Revision Knee & Hip Replacement in Faisalabad | Second Opinion',
-                'Pain, looseness or infection after a knee or hip replacement? How the cause is assessed, when revision surgery may help, and second-opinion consultations.'],
+                'Revision hip and knee replacement in Faisalabad by Dr. Zohaib, fellowship-trained at the Helios ENDO-Klinik, Germany. Assessment and second opinions.'],
             ['sports-injuries', $sports, 'arthroscopy-and-sports-injury-surgery', 1, 'Arthroscopy & Sports Injury Surgery in Faisalabad | Dr. Zohaib',
                 'Keyhole (arthroscopic) treatment for ACL, meniscus and shoulder injuries in Faisalabad, with rehabilitation-led care and a phased return to sport.'],
         ];
@@ -208,8 +245,8 @@ class DatabaseSeeder extends Seeder
                 'icon' => $d['icon'],
                 'summary' => $d['summary'],
                 'ur_summary' => $d['ur_short'],
-                'who_heading' => $d['who_title'] ?? null,
-                'who' => $d['who'],
+                'who_heading' => (require __DIR__.'/content/patient-voice.php')['heading'],
+                'who' => (require __DIR__.'/content/patient-voice.php')['procedures'][$slug] ?? $d['who'],
                 'options' => $this->pairs($d['options']),
                 'steps' => $this->pairs($d['steps']),
                 'risks' => null,   // to be written with Dr. Zohaib (brief: risks & limitations section)
@@ -218,6 +255,9 @@ class DatabaseSeeder extends Seeder
             ]);
             $p->saveSeo(['meta_title' => $metaTitle, 'meta_description' => $metaDesc]);
             $this->faqsFor($p, $d['faqs']);
+            if ($slug === 'knee-replacement') {
+                $this->kneeAndShoulder($p, count($d['faqs']));
+            }
             // Real photos of Dr. Zohaib in theater (shipped in public/images/dr); replaceable in the admin.
             $photos = [
                 'knee-replacement' => ['/images/knee-consultation.webp', 'An orthopedic surgeon using a knee model to explain treatment to an older patient and his son'],
@@ -253,15 +293,34 @@ class DatabaseSeeder extends Seeder
         $c->saveSeo(['meta_title' => $metaTitle, 'meta_description' => $metaDesc]);
         // Real photos of Dr. Zohaib (public/images/dr) as the hero image; replaceable in the admin.
         $photos = [
-            'joint-replacement' => ['/images/dr/or-joint-replacement.webp', 'Dr. Zohaib Nadeem Sial and his surgical team performing a joint replacement in the operating theater'],
+            'joint-replacement' => ['/images/dr/clinic-explaining-xrays.webp', 'Dr. Zohaib explaining treatment to a patient in his clinic, with hip X-rays lit up behind him'],
             'sports-injuries' => ['/images/dr/or-sports-injuries.webp', 'Dr. Zohaib Nadeem Sial and his team performing keyhole (arthroscopic) knee surgery, with the camera view on screen'],
-            'general-orthopedics' => ['/images/dr/or-general-orthopedics.webp', 'Dr. Zohaib Nadeem Sial operating, with surgical instruments in hand'],
+            'joint-preservation' => ['/images/dr/hero-clinic-wide.webp', 'Dr. Zohaib Nadeem Sial going through an X-ray with a patient at the ZNS Orthopedics clinic'],
+            'general-orthopedics' => ['/images/dr/or-general-focus.webp', 'Dr. Zohaib Nadeem Sial operating, with surgical instruments in hand'],
         ];
         if (isset($photos[$slug]) && ! $c->image_path) {
             $c->forceFill(['image_path' => $photos[$slug][0], 'image_alt' => $photos[$slug][1]])->save();
         }
 
         return $c;
+    }
+
+    /** Adds the shoulder text to the knee page: "# Knee" and "# Shoulder" parts in each list. */
+    private function kneeAndShoulder(Procedure $p, int $faqCount): void
+    {
+        $ks = require __DIR__.'/content/knee-shoulder.php';
+        $row = fn ($name) => ['title' => '# '.$name, 'text' => ''];
+        $p->update($ks['page'] + [
+            'ur_summary' => $p->ur_summary.' '.$ks['ur_shoulder'],
+            'who' => ['# Knee', ...$p->who, '# Shoulder', ...$ks['who']],
+            'options' => [$row('Knee'), ...$p->options, $row('Shoulder'), ...$ks['options']],
+            'steps' => [$row('Knee'), ...$p->steps, $row('Shoulder'), ...$ks['steps']],
+        ]);
+        foreach ($ks['faqs'] as $i => $f) {
+            $p->faqs()->updateOrCreate(['question' => $f[0]], [
+                'answer' => $f[1], 'ur_question' => $f[2][0], 'ur_answer' => $f[2][1], 'sort_order' => $faqCount + $i,
+            ]);
+        }
     }
 
     private function pairs(array $rows): array

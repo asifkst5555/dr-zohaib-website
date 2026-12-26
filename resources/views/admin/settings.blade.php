@@ -9,8 +9,8 @@
         <section class="a-card grid gap-4">
             <h2 class="font-serif text-xl text-ink">{{ $group }}</h2>
             @foreach($items as $key => [$label, $rules, $help])
-                @if($key === 'credentials')
-                    <x-admin.textarea :name="$key" :label="$label" :value="$values[$key] ?? ''" rows="5" :help="$help" />
+                @if(in_array($key, ['credentials', 'specialties', 'memberships']))
+                    <x-admin.textarea :name="$key" :label="$label" :value="$values[$key] ?? ''" rows="7" :help="$help" />
                 @else
                     <x-admin.input :name="$key" :label="$label" :value="$values[$key] ?? ''" :help="$help" />
                 @endif

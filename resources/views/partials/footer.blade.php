@@ -22,12 +22,9 @@
         <div class="footer-grid">
             <div class="footer-about">
                 <a class="footer-logo" href="{{ url('/') }}" aria-label="ZNS Orthopedics, home">
-                    <picture>
-                        <source srcset="{{ asset('images/logo-zns-full.webp') }}" type="image/webp">
-                        <img src="{{ asset('images/logo-zns-full.png') }}" alt="ZNS Orthopedics: Advanced Hip &amp; Knee Replacement Specialist" width="574" height="300" loading="lazy">
-                    </picture>
+                    <img src="{{ asset('images/footer-logo.webp') }}" alt="ZNS Orthopedics" width="891" height="442" loading="lazy">
                 </a>
-                <p class="footer-doctor"><strong>{{ $site['doctor_name'] ?? '' }}</strong><span>{{ $site['doctor_title'] ?? '' }}</span></p>
+                <p class="footer-doctor"><strong>{{ $site['doctor_name'] ?? '' }}</strong><span>Founder, ZNS Orthopedics · {{ $site['doctor_title'] ?? '' }}, {{ $locations->first()?->name ?? 'Shifa International Hospital' }}</span></p>
                 <p>{{ $site['qualifications'] ?? '' }}. Hip and knee replacement, revision surgery and sports injuries at {{ $locations->first()?->name ?? 'Shifa International Hospital' }}, Faisalabad.</p>
                 <div class="footer-social">
                     @foreach(['facebook_url' => ['facebook', 'Facebook'], 'instagram_url' => ['instagram', 'Instagram'], 'linkedin_url' => ['linkedin', 'LinkedIn']] as $key => [$icon, $label])

@@ -58,6 +58,11 @@ class SchemaFactory
             'name' => $s['doctor_name'] ?? Seo::SITE_NAME,
             'jobTitle' => $s['doctor_title'] ?? null,
             'honorificSuffix' => $s['qualifications'] ?? null,
+            // Professional bodies from Admin → Settings → Professional affiliations ("Organization (ABBR) | Role")
+            'memberOf' => collect(Text::rows($s['memberships'] ?? ''))
+                ->filter(fn ($r) => str_contains($r[0], '('))
+                ->map(fn ($r) => ['@type' => 'Organization', 'name' => trim(preg_replace('/\s*\(.*\)\s*/', '', $r[0])), 'alternateName' => preg_match('/\(([^)]+)\)/', $r[0], $m) ? $m[1] : null])
+                ->values()->all() ?: null,
             'worksFor' => ['@id' => static::id('physician')],
             'url' => url('/about'),
         ]);

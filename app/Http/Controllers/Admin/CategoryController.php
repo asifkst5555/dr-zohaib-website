@@ -68,6 +68,7 @@ class CategoryController extends AdminController
             'intro' => ['nullable', 'string', 'max:2000'],
             'ur_summary' => ['nullable', 'string', 'max:2000'],
             'who_heading' => ['nullable', 'string', 'max:255'],
+            'groups_text' => ['nullable', 'string', 'max:8000'],
             'who_text' => ['nullable', 'string', 'max:5000'],
             'options_text' => ['nullable', 'string', 'max:8000'],
             'steps_text' => ['nullable', 'string', 'max:8000'],
@@ -80,6 +81,7 @@ class CategoryController extends AdminController
             $category->fill(collect($data)->only([
                 'title', 'slug', 'h1', 'urdu_title', 'kicker', 'icon', 'summary', 'intro', 'ur_summary', 'who_heading',
             ])->all());
+            $category->treatment_groups = Text::textToGroups($data['groups_text'] ?? null);
             $category->who = Text::textToList($data['who_text'] ?? null);
             $category->options = Text::textToPairs($data['options_text'] ?? null);
             $category->steps = Text::textToPairs($data['steps_text'] ?? null);

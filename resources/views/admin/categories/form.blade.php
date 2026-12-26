@@ -29,6 +29,7 @@
         </section>
         <section class="a-card grid gap-4">
             <h2 class="font-serif text-xl text-ink">Page sections <span class="text-sm font-sans text-gray-500">(leave empty to hide a section)</span></h2>
+            <x-admin.textarea name="groups_text" label="Treatment groups" :value="Text::groupsToText($c->treatment_groups)" rows="10" help="Start a group with # Title | icon | Text. Add its treatments below it, one per line: Title | Text | link (category/procedure, or category/procedure#section) | icon. Leave the link empty when the treatment has no detailed section: the card then shows no Read more button. When filled in, this replaces the plain list of treatment pages." />
             <x-admin.input name="who_heading" label="'Who should get checked' heading" :value="$c->who_heading" />
             <x-admin.textarea name="who_text" label="'Who should get checked' list (one per line)" :value="implode("\n", $c->who ?? [])" rows="4" />
             <x-admin.textarea name="options_text" label="Treatment options (one per line: Title | Explanation)" :value="Text::pairsToText($c->options)" rows="5" />

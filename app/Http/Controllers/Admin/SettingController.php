@@ -12,9 +12,11 @@ class SettingController extends AdminController
     public const FIELDS = [
         'Doctor' => [
             'doctor_name' => ['Full name', ['required', 'string', 'max:120'], null],
-            'doctor_title' => ['Title / designation', ['nullable', 'string', 'max:160'], 'e.g. Associate Consultant Orthopedic Surgeon'],
+            'doctor_title' => ['Title / designation', ['nullable', 'string', 'max:160'], 'e.g. Head of Orthopedic Department'],
             'qualifications' => ['Qualifications', ['nullable', 'string', 'max:160'], 'e.g. MBBS, FCPS'],
             'credentials' => ['Credentials list', ['nullable', 'string', 'max:3000'], 'One per line: Qualification | Institution. Only verified credentials.'],
+            'specialties' => ['Areas of specialization', ['nullable', 'string', 'max:3000'], 'One per line. Shown on the About page.'],
+            'memberships' => ['Professional affiliations', ['nullable', 'string', 'max:3000'], 'One per line: Organization | Role. Shown on the About page and to search engines.'],
         ],
         'Contact' => [
             'helpline' => ['Hospital helpline', ['nullable', 'string', 'max:40'], null],

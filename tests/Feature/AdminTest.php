@@ -154,7 +154,7 @@ class AdminTest extends TestCase
         ])->assertSessionHasNoErrors();
 
         $this->get('/')->assertSee('An edited sub-heading for testing.')
-            ->assertSee('Start with a free call');   // other sections keep their content
+            ->assertSee('Talk to Dr. Zohaib');   // other sections keep their content
     }
 
     public function test_joint_replacement_count_shows_only_when_entered(): void

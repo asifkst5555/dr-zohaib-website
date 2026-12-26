@@ -7,7 +7,17 @@
     @if($cat->is_featured)<span class="cat-main">Main specialty</span>@endif
     <h3><a href="{{ $cat->url() }}" class="cat-title-link">{{ $cat->title }}</a></h3>
     <p>{{ $cat->summary }}</p>
-    @if($cat->publishedProcedures->isNotEmpty())
+    @if(count($cat->treatment_groups ?? []) === 1)
+        <ul class="cat-items">
+            @foreach($cat->treatment_groups[0]['items'] as $item)<li>{{ Icon::svg('check') }}<span>{{ $item['title'] }}</span></li>@endforeach
+        </ul>
+    @elseif($cat->treatment_groups)
+        <ul class="cat-list cat-list--groups">
+            @foreach($cat->treatment_groups as $g)
+                <li><a href="{{ $cat->url() }}#{{ \Illuminate\Support\Str::slug($g['title']) }}"><span><strong>{{ $g['title'] }}</strong><small>{{ implode(' · ', array_column($g['items'], 'title')) }}</small></span> {{ Icon::svg('arrow') }}</a></li>
+            @endforeach
+        </ul>
+    @elseif($cat->publishedProcedures->isNotEmpty())
         <ul class="cat-list">
             @foreach($cat->publishedProcedures as $proc)
                 <li><a href="{{ $proc->url() }}">{{ $proc->title }} {{ Icon::svg('arrow') }}</a></li>

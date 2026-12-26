@@ -2,7 +2,9 @@
 @php use App\Support\Icon; @endphp
 
 @section('content')
-<x-page-hero :h1="$page->heading()" em="every step of the way" eyebrow="Patient guide" urdu="مریضوں کے لیے رہنمائی" :lead="$page->intro" />
+<x-page-hero :h1="$page->heading()" em="every step of the way" eyebrow="Patient guide" urdu="مریضوں کے لیے رہنمائی" :lead="$page->intro" portrait
+             :image="$page->image_path ?: '/images/dr/clinic-sign-portrait.webp'"
+             :image-alt="$page->image_alt ?: 'Dr. Zohaib Nadeem Sial at the ZNS Orthopedics clinic'" />
 
 <section class="section">
     <div class="wrap">
@@ -46,4 +48,6 @@
         </div>
     </section>
 @endif
+
+@include('partials.read-next', ['skip' => 'patient-guide'])
 @endsection

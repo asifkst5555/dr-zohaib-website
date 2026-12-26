@@ -34,6 +34,7 @@
 
         <section class="a-card grid gap-4">
             <h2 class="font-serif text-xl text-ink">Page sections</h2>
+            <p class="text-sm text-gray-500">Page about two joints? In the three lists below, start each joint's lines with its name on a line of its own, for example <strong># Knee</strong> and <strong># Shoulder</strong>. Visitors then get a switch between them.</p>
             <x-admin.input name="who_heading" label="'Who may need it' heading" :value="$p->who_heading" />
             <x-admin.textarea name="who_text" label="Who may need it (one per line)" :value="implode("\n", $p->who ?? [])" rows="4" />
             <x-admin.textarea name="options_text" label="Surgical & non-surgical options (one per line: Title | Explanation)" :value="Text::pairsToText($p->options)" rows="5" />

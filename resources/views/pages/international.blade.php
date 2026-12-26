@@ -2,11 +2,43 @@
 @php use App\Support\Icon; @endphp
 
 @section('content')
-<x-page-hero :h1="$page->heading()" em="from abroad?" eyebrow="For overseas Pakistanis" urdu="بیرونِ ملک مقیم پاکستانیوں کے لیے" :lead="$page->intro">
-    <div class="hero-actions" style="margin:0">
-        <a class="btn btn-primary" href="{{ url('/') }}#callback">{{ Icon::svg('phone') }} Request a consultation call</a>
+{{-- Hero: full-width heading, then photo left / text right --}}
+<section class="page-hero intl-hero">
+    <div class="wrap">
+        <x-breadcrumbs :items="$seo->breadcrumbs" />
+        <x-ur text="بیرونِ ملک مقیم پاکستانیوں کے لیے" />
+        <span class="eyebrow">For overseas Pakistanis</span>
+        <h1 style="max-width:none">{{ \App\Support\Text::emphasize($page->heading(), 'from abroad?') }}</h1>
+        <div class="intl-hero-grid">
+            <img class="intl-hero-img" src="{{ \App\Support\Seo::imageUrl($page->image_path ?: '/images/international-hero.webp') }}"
+                 @unless($page->image_path) srcset="{{ asset('images/international-hero-800.webp') }} 800w, {{ asset('images/international-hero.webp') }} 1672w" sizes="(max-width: 900px) 100vw, 640px" @endunless
+                 alt="{{ $page->image_alt ?: 'A family at home abroad on a video consultation with an orthopedic surgeon, beside an older relative resting in bed' }}" width="1672" height="941" fetchpriority="high" decoding="async">
+            <div class="intl-hero-copy">
+                @foreach(\App\Support\Text::lines($page->intro) as $para)
+                    <p @class(['lead' => $loop->first])>{{ $para }}</p>
+                @endforeach
+                <div class="hero-actions">
+                    <a class="btn btn-primary" href="{{ url('/') }}#callback">{{ Icon::svg('calendar') }} Book a consultation</a>
+                </div>
+            </div>
+        </div>
     </div>
-</x-page-hero>
+</section>
+
+<section class="section bg-white">
+    <div class="wrap">
+        <div class="section-head center reveal">
+            <span class="eyebrow">Why patients come home</span>
+            <h2>Why choose Pakistan <em>for your surgery?</em></h2>
+            <p class="lead">Patients travel to Dr. Zohaib from the United Kingdom, Europe and the Middle East for hip and knee replacement, then return home after their treatment. Here is why they choose Faisalabad.</p>
+        </div>
+        <div class="grid-3">
+            <div class="card reveal"><h3>{{ Icon::svg('clock') }} See a specialist without waiting</h3><p>Abroad, it can take months to see a specialist and months more to get a date for surgery, while the pain keeps getting worse. Here you can book an appointment with Dr. Zohaib directly, with no referral needed. If you need surgery, it can be planned around your travel dates.</p></div>
+            <div class="card reveal"><h3>{{ Icon::svg('shield') }} International standard, lower cost</h3><p>Private joint replacement abroad is expensive, and insurance doesn't always cover it. At Shifa International Hospital, you receive care to an international standard, and the overall cost, including your hospital stay and physiotherapy, is usually much lower.</p></div>
+            <div class="card reveal"><h3>{{ Icon::svg('heart') }} Family by your side</h3><p>Instead of facing surgery alone in a foreign hospital, you recover surrounded by the people who love you, with family visiting every day and the comfort of home-cooked food.</p></div>
+        </div>
+    </div>
+</section>
 
 <section class="section">
     <div class="wrap">
@@ -86,4 +118,6 @@
         <x-callback-card />
     </div>
 </section>
+
+@include('partials.read-next', ['skip' => 'international'])
 @endsection

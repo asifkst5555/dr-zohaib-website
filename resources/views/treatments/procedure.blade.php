@@ -11,13 +11,16 @@
         'more' => $p->body ? 'More information' : null,
         'faqs' => $p->faqs->isNotEmpty() ? 'Frequently asked questions' : null,
     ]);
+    // Pages covering two joints: "# Knee" / "# Shoulder" lines in the lists become a switch at the top
+    $parts = array_values(array_filter(array_unique([...array_keys(Text::parts($p->who)), ...array_keys(Text::parts($p->options)), ...array_keys(Text::parts($p->steps))])));
+    $partIds = array_map(fn ($name) => \Illuminate\Support\Str::slug($name), $parts);
     $wa = Text::whatsappUrl($site['whatsapp'] ?? null, 'Assalam o Alaikum, I would like advice about '.$p->title.'.');
 @endphp
 
 @section('content')
 <x-page-hero large :h1="$p->heading()" :eyebrow="$p->kicker" :urdu="$p->urdu_title" :lead="$p->summary" :image="$p->image_path" :image-alt="$p->image_alt ?: $p->title">
     <div class="hero-actions" style="margin:0">
-        <a class="btn btn-primary" href="{{ url('/') }}#callback">{{ Icon::svg('phone') }} Request a callback</a>
+        <a class="btn btn-primary" href="{{ url('/') }}#callback">{{ Icon::svg('calendar') }} Book a consultation</a>
         @if($wa)<a class="btn btn-outline" href="{{ $wa }}" target="_blank" rel="noopener">{{ Icon::svg('whatsapp') }} Ask a question</a>@endif
     </div>
     @if($p->medically_reviewed_at)
@@ -27,7 +30,15 @@
 
 <section class="section">
     <div class="wrap t-layout">
-        <article>
+        <article @if($parts) x-data="{ part: @js($partIds[0]), sync() { const id = location.hash.slice(1); if (@js($partIds).includes(id)) this.part = id } }" x-init="sync()" @hashchange.window="sync()" @endif>
+            @if($parts)
+                <div class="pt-switch" role="group" aria-label="Which joint would you like to read about?">
+                    <span class="pt-label">Which joint hurts?</span>
+                    @foreach($parts as $k => $name)
+                        <button type="button" id="{{ $partIds[$k] }}" aria-pressed="{{ $k ? 'false' : 'true' }}" :aria-pressed="(part === @js($partIds[$k])).toString()" @click="part = @js($partIds[$k])">{{ $name }}</button>
+                    @endforeach
+                </div>
+            @endif
             @if($p->ur_summary)
                 <div class="ur-box" lang="ur" dir="rtl"><h2 class="ur-box-h">مختصراً: {{ $p->urdu_title }}</h2><p>{{ $p->ur_summary }}</p></div>
             @endif
@@ -36,7 +47,11 @@
                 <div class="t-section" id="who">
                     <span class="eyebrow">Is this for you?</span>
                     <h2>{{ $sections['who'] }}</h2>
-                    <ul class="check-list">@foreach($p->who as $w)<li>{{ Icon::svg('check') }}<span>{{ $w }}</span></li>@endforeach</ul>
+                    @foreach(Text::parts($p->who) as $name => $rows)
+                        @include('treatments._part-open')
+                        <ul class="check-list">@foreach($rows as $w)<li>{{ Icon::svg('check') }}<span>{{ $w }}</span></li>@endforeach</ul>
+                        </div>
+                    @endforeach
                 </div>
             @endif
 
@@ -45,11 +60,15 @@
                     <span class="eyebrow">Your options</span>
                     <h2>{{ $sections['options'] }}</h2>
                     <p class="lead">Every patient is different. Dr. Zohaib will explain which options suit your condition, age and lifestyle, starting with the least invasive.</p>
-                    <div class="options">
-                        @foreach($p->options as $i => $o)
-                            <div class="option"><b>{{ sprintf('%02d', $i + 1) }}</b><div><h3>{{ $o['title'] }}</h3><p>{{ $o['text'] }}</p></div></div>
-                        @endforeach
-                    </div>
+                    @foreach(Text::parts($p->options) as $name => $rows)
+                        @include('treatments._part-open')
+                        <div class="options">
+                            @foreach($rows as $i => $o)
+                                <div class="option" @if($name === '') id="{{ \Illuminate\Support\Str::slug($o['title']) }}" @endif><b>{{ sprintf('%02d', $i + 1) }}</b><div><h3>{{ $o['title'] }}</h3><p>{{ $o['text'] }}</p></div></div>
+                            @endforeach
+                        </div>
+                        </div>
+                    @endforeach
                 </div>
             @endif
 
@@ -57,7 +76,11 @@
                 <div class="t-section" id="process">
                     <span class="eyebrow">What to expect</span>
                     <h2>{{ $sections['process'] }}</h2>
-                    <div class="timeline">@foreach($p->steps as $s)<div class="tl-item"><h3>{{ $s['title'] }}</h3><p>{{ $s['text'] }}</p></div>@endforeach</div>
+                    @foreach(Text::parts($p->steps) as $name => $rows)
+                        @include('treatments._part-open')
+                        <div class="timeline">@foreach($rows as $s)<div class="tl-item"><h3>{{ $s['title'] }}</h3><p>{{ $s['text'] }}</p></div>@endforeach</div>
+                        </div>
+                    @endforeach
                     <div class="note">{{ Icon::svg('heart') }}<div>Recovery times are a general guide and vary from person to person. You'll receive a personal recovery plan at your consultation.</div></div>
                 </div>
             @endif
@@ -98,7 +121,7 @@
         <aside class="t-side" aria-label="On this page and related treatments">
             <div class="card t-side-cta">
                 <h2 class="t-side-h">Speak to Dr. Zohaib</h2>
-                <p>Get a clear, honest opinion on whether {{ \Illuminate\Support\Str::lower($p->title) }} is right for you.</p>
+                <p>Get a clear, honest opinion on whether surgery is right for you.</p>
                 <a class="btn btn-primary" href="{{ url('/') }}#callback">Request a callback</a>
                 @if($wa)<a class="btn btn-ghost-light" href="{{ $wa }}" target="_blank" rel="noopener">{{ Icon::svg('whatsapp') }} WhatsApp</a>@endif
             </div>
@@ -125,4 +148,6 @@
         </div>
     </section>
 @endif
+
+@include('partials.read-next', ['skip' => 'treatments'])
 @endsection

@@ -31,7 +31,7 @@
             </picture>
             <span class="brand-text">
                 <span class="brand-name">{{ $site['doctor_name'] ?? 'Dr. Zohaib Nadeem Sial' }}</span>
-                <span class="brand-role">Orthopedic Surgeon · Faisalabad</span>
+                <span class="brand-role">Joint Replacement Surgeon · Faisalabad</span>
             </span>
         </a>
 
@@ -53,6 +53,14 @@
                     </div>
                     <div class="drop-col">
                         <p class="drop-title">Popular treatments</p>
+                        @php $procTitles = $navCategories->flatMap->publishedProcedures->pluck('title'); @endphp
+                        @foreach($navCategories as $cat)
+                            {{-- Areas with one group are already in the first column --}}
+                            @foreach(count($cat->treatment_groups ?? []) > 1 ? $cat->treatment_groups : [] as $g)
+                                @continue($procTitles->contains($g['title']))
+                                <a href="{{ $cat->url() }}#{{ \Illuminate\Support\Str::slug($g['title']) }}" class="drop-plain">{{ $g['title'] }}</a>
+                            @endforeach
+                        @endforeach
                         @foreach($navCategories->flatMap->publishedProcedures->take(6) as $proc)
                             <a href="{{ $proc->url() }}" class="drop-plain">{{ $proc->title }}</a>
                         @endforeach
@@ -70,7 +78,11 @@
             @if($url = $pageUrl('contact'))
                 <a href="{{ $url }}" @class(['is-active' => $isActive($url)]) @if($isActive($url)) aria-current="page" @endif>Contact</a>
             @endif
-            <a href="{{ url('/') }}#callback" class="btn btn-primary nav-cta">Request a callback</a>
+            @if($waNav = Text::whatsappUrl($site['whatsapp'] ?? null, 'Assalam o Alaikum, I would like to book a consultation with Dr. Zohaib.'))
+                <a href="{{ $waNav }}" class="btn nav-cta nav-cta--wa" target="_blank" rel="noopener">{{ Icon::svg('whatsapp') }} Contact on WhatsApp</a>
+            @else
+                <a href="{{ url('/') }}#callback" class="btn btn-primary nav-cta">Request a callback</a>
+            @endif
         </nav>
 
         <button class="menu-btn" type="button" @click="open = !open" :aria-expanded="open.toString()" aria-expanded="false" aria-controls="site-nav">

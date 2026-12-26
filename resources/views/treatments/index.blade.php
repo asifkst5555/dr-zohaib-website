@@ -2,15 +2,14 @@
 @php use App\Support\Icon; @endphp
 
 @section('content')
-<x-page-hero :h1="$page->heading()" em="Let's talk about your care." eyebrow="Specialties & treatments" urdu="علاج کے شعبے" :lead="$page->intro">
-    <div class="hero-actions" style="margin-top:28px"><a class="btn btn-primary" href="{{ url('/') }}#callback">Request a consultation {{ Icon::svg('arrow') }}</a></div>
+<x-page-hero :h1="$page->heading()" em="Let's talk about your care." eyebrow="Specialties & treatments" urdu="علاج کے شعبے" :lead="$page->intro" bg-image="/images/hero-consultation.webp" center>
+    <div class="hero-actions" style="margin-top:28px"><a class="btn btn-primary" href="{{ url('/') }}#callback">{{ Icon::svg('calendar') }} Book a consultation</a></div>
 </x-page-hero>
 
 <section class="section">
     <div class="wrap">
-        <div class="section-head reveal">
-            <span class="eyebrow">Explore by treatment area</span>
-            <h2>Three areas of <em>care</em></h2>
+        <div class="section-head section-head--wide center reveal">
+            <h2 class="one-line">Find the right treatment for your <em>bones and joints</em></h2>
         </div>
         <div class="cat-grid">
             @foreach($categories as $cat)

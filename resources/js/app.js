@@ -52,5 +52,63 @@ document.addEventListener('DOMContentLoaded', () => {
     onScroll();
 });
 
+// Accessible tabs with optional playback: training journey and expertise explorer on the About page
+Alpine.data('tabs', (count, autoplay = false) => ({
+    i: 0,
+    playing: false,
+    timer: null,
+    done: !autoplay,
+    observer: null,
+    init() {
+        // Play once when the section comes into view; pause while it is off screen.
+        // With reduced motion the stops still change, but the CSS drops all movement.
+        if (!autoplay || !('IntersectionObserver' in window)) return;
+        this.observer = new IntersectionObserver(([e]) => {
+            if (e.isIntersecting) this.play();
+            else this.stop();
+        }, { threshold: 0.5 });
+        this.observer.observe(this.$root.querySelector('.jr-map') ?? this.$root);
+    },
+    go(k, focus = false) {
+        this.i = (k + count) % count;
+        const tab = this.$root.querySelectorAll('[role="tab"]')[this.i];
+        const list = tab.parentElement;
+        if (focus) tab.focus({ preventScroll: true });
+        // keep the active tab in view on phones without moving the page itself
+        list.scrollTo({ left: tab.offsetLeft - (list.clientWidth - tab.offsetWidth) / 2, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    },
+    pick(k, focus = false) {
+        this.stop(true);
+        this.go(k, focus);
+    },
+    play() {
+        if (this.playing || this.done) return;
+        this.playing = true;
+        this.timer = setInterval(() => {
+            this.go(this.i + 1);
+            if (this.i === count - 1) this.stop(true);
+        }, 3200);
+    },
+    // done = the visitor took over, or the journey reached the end: do not start again
+    stop(done = false) {
+        this.playing = false;
+        this.done ||= done;
+        clearInterval(this.timer);
+    },
+    destroy() {
+        this.stop(true);
+        this.observer?.disconnect();
+    },
+}));
+
+// Soft light that follows the pointer across cards
+document.addEventListener('pointermove', (e) => {
+    const card = e.target.closest?.('.glow');
+    if (!card) return;
+    const r = card.getBoundingClientRect();
+    card.style.setProperty('--mx', `${e.clientX - r.left}px`);
+    card.style.setProperty('--my', `${e.clientY - r.top}px`);
+}, { passive: true });
+
 window.Alpine = Alpine;
 Alpine.start();
